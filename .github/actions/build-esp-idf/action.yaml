@@ -10,6 +10,10 @@ inputs:
   app-name:
     description: 'Name of the IDF application/main binary'
     required: true
+  target:
+    description: 'IDF target chip (e.g. esp32, esp32s3)'
+    required: false
+    default: 'esp32'
 runs:
   using: "composite"
   steps:
@@ -22,12 +26,13 @@ runs:
         cd /opt/esp
         git clone --recursive --depth 1 --branch release/v4.3 https://github.com/espressif/esp-idf.git
         cd /opt/esp/esp-idf
-        ./install.sh
+        ./install.sh ${{ inputs.target }}
     - name: Build firmware
       shell: bash
       run: |
         source /opt/esp/esp-idf/export.sh
-        cd ${{ inputs.src-dir }}
+        cd "${{ inputs.src-dir }}"
+        idf.py set-target ${{ inputs.target }}
         idf.py build
     - name: Bundle output files
       shell: bash
