@@ -21,9 +21,10 @@ jobs:
         run: |
           mkdir -p archive/build
           cp Firmware/ESP32/flash_esp32.sh archive/
-      - name: "Build ESP32 firmware"
+      - name: "Build ESP32-S3 firmware"
         uses: ./.github/actions/build-esp-idf
         with:
           src-dir: Firmware/ESP32
           out-dir: archive/build
           app-name: openhaystack
+          target: esp32s3
